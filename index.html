@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Project Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header>
+            <div class="header-content">
+                <h1><i class="fas fa-tasks"></i> Project Dashboard</h1>
+                <div class="header-controls">
+                    <button id="theme-toggle" class="theme-btn">
+                        <i class="fas fa-moon"></i> Dark Mode
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Stats Overview -->
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3>Total Projects</h3>
+                    <p id="total-projects">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Completed</h3>
+                    <p id="completed-projects">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>In Progress</h3>
+                    <p id="inprogress-projects">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Overdue</h3>
+                    <p id="overdue-projects">0</p>
+                </div>
+            </div>
+            
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-label">
+                    <span>Overall Progress</span>
+                    <span id="progress-percentage">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Controls Section -->
+            <section class="controls-section">
+                <button id="add-project-btn" class="btn-primary">
+                    <i class="fas fa-plus"></i> Add New Project
+                </button>
+                
+                <div class="filters">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-input" placeholder="Search projects...">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="status-filter">Filter by Status:</label>
+                        <select id="status-filter">
+                            <option value="all">All Projects</option>
+                            <option value="todo">To Do</option>
+                            <option value="inprogress">In Progress</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="sort-by">Sort by:</label>
+                        <select id="sort-by">
+                            
+                               <option value="deadlinedesc">Deadline (latest)</option>
+                            <option value="deadlineasc">Deadline (Earliest)</option>
+                           
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Add Project Modal -->
+             
+            <div id="add-project-modal" class="modal hide">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>Add New Project</h2>
+                        <button class="close-modal">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="project-form">
+                            <div class="form-group">
+                                <label for="project-name">Project Name *</label>
+                                <input type="text" id="project-name" name="projectName" class="same" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="project-description">Description</label>
+                                <textarea id="project-description" rows="3" name="projectDescription" class="same" required></textarea>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="project-priority">Priority *</label>
+                                    <select id="project-priority" name="projectPriority" class="same" required>
+                                        <option value="" disabled>Set the Priority</option>
+                                        <option value="low">Low</option>
+                                        <option value="medium" selected>Medium</option>
+                                        <option value="high">High</option>
+                                        <option value="urgent">Urgent</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="project-deadline">Deadline *</label>
+                                    <input type="date" id="project-deadline" name="projectDeadline" class="same" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="project-status">Status *</label>
+                                <select id="project-status" name="projectStatus" class="same" required>
+                                    <option value="" disabled>Set the Status</option>
+                                    <option value="todo">To Do</option>
+                                    <option value="inprogress" selected>In Progress</option>
+                                    <option value="completed">Completed</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-buttons">
+                                <button type="button" class="btn-secondary close-modal">Cancel</button>
+                                <button type="submit" class="btn-primary">Add Project</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projects Grid -->
+            <section class="projects-grid" id="projects-container">
+                <!-- Project cards will be inserted here by JavaScript -->
+                <div class="empty-state">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h3>No projects yet</h3>
+                    <p>Add your first project to get started!</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>Smart Project Dashboard &copy; <span id="current-year"></span> | Made with <i class="fas fa-heart"></i> for learning</p>
+        </footer>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
